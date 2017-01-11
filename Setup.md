@@ -29,6 +29,7 @@ $ git checkout 8ba2631
 
 # Compile the Linux Kernel for Android
 
+Set your env vars accordingly. This gets the correct cross-compiling gcc.
 ```
 $ export ARCH=arm
 $ export SUBARCH=arm
@@ -39,32 +40,39 @@ $ arm-eabi-gcc --version
 $ > should give 4.6.x-google etc
 $ cc1 --version 
 $ > should give no errors
+```
 
-$ cd msm/ 			   (for me it's /media/sf_msm)
+Prepare to make the kernel source with the specific Kernel and Android version you're targetting
+```
+$ cd msm/              (for me it's /media/sf_msm)
 $ make flo_defconfig   (replace flo with your kernel name)
 $ make prepare
 ```
 
+Edit .config and add the following flags to play nice with our BinderFilter driver.
 ```
 $ vi .config 
-
-### edit .config to include
 	CONFIG_MODULES=y
 	CONFIG_MODULE_FORCE_LOAD=y
 	CONFIG_MODULE_UNLOAD=y
 	CONFIG_MODULE_FORCE_UNLOAD=y
 	CONFIG_MODVERSIONS=y
+```
 
-### copy over files (working directory should be msm/)
-	rm ./drivers/staging/android/binder.c
-	rm ./drivers/staging/android/Kconfig
-	rm ./drivers/staging/android/Makefile
-	cp {PATH_TO_BINDERFILTER_PROJECT}/src/binder.c ./drivers/staging/android/binder.c
-	cp {PATH_TO_BINDERFILTER_PROJECT}/src/binder_filter.c ./drivers/staging/android/binder_filter.c
-	cp {PATH_TO_BINDERFILTER_PROJECT}/src/binder_filter.h ./drivers/staging/android/binder_filter.h
-	cp {PATH_TO_BINDERFILTER_PROJECT}/src/Kconfig ./drivers/staging/android/Kconfig
-	cp {PATH_TO_BINDERFILTER_PROJECT}/src/Makefile ./drivers/staging/android/Makefile
+Copy over BinderFilter files (working directory should be msm/)
+```
+rm ./drivers/staging/android/binder.c
+rm ./drivers/staging/android/Kconfig
+rm ./drivers/staging/android/Makefile
+cp {PATH_TO_BINDERFILTER_PROJECT}/src/binder.c ./drivers/staging/android/binder.c
+cp {PATH_TO_BINDERFILTER_PROJECT}/src/binder_filter.c ./drivers/staging/android/binder_filter.c
+cp {PATH_TO_BINDERFILTER_PROJECT}/src/binder_filter.h ./drivers/staging/android/binder_filter.h
+cp {PATH_TO_BINDERFILTER_PROJECT}/src/Kconfig ./drivers/staging/android/Kconfig
+cp {PATH_TO_BINDERFILTER_PROJECT}/src/Makefile ./drivers/staging/android/Makefile
+```
 
+Finally, make the damn project
+```
 $ make
 ```
 
