@@ -2,8 +2,7 @@ To hook Binder, which is a statically compiled kernel driver, we must recompile 
 
 The following process has been tested on a Google Nexus 7 (2013- flo).
 
-Cross compiling the linux kernel / kernel modules for android
-https://source.android.com/source/building-kernels.html 
+Reading [this link](https://source.android.com/source/building-kernels.html ) to learn a lot more about the process to cross compile the Linux Kernel for Android.
 
 # Getting the sources 
 
