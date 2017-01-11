@@ -8,7 +8,7 @@ Reading [this link](https://source.android.com/source/building-kernels.html ) to
 
 You need two git repos: kernel source for your device (1), cross-compiling gcc (2)
 
-1. Determine which version you need from [here](https://source.android.com/source/building-kernels.html): `git clone https://android.googlesource.com/kernel/msm.git`
+1. Determine which version you need from [here](https://source.android.com/source/building-kernels.html). Then, clone that kernel. For me it was 'msm': `git clone https://android.googlesource.com/kernel/msm.git`
 
 2. `git clone https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6`
 
