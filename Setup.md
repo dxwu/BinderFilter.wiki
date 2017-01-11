@@ -17,8 +17,7 @@ OSX has problems with header files, specifically elf.h and its dependencies,
 I compiled on Ubuntu in VirtualBox. 
 If you are downloading the sources into a VirtualBox shared folder with Windows, that folder will not be on a case-sensitive filesystem, which will prevent you from compiling the kernel. Your best bet is to download the sources onto a Linux (non VirtualBox shared folder) fs).
 
-## Determine which git branch you need for your kernel (link above)
-
+## Determine which git branch you need for your kernel
 ```
 $ git clone https://android.googlesource.com/kernel/msm
 $ git log --max-count=1 flo-kernel/kernel | grep "Linux version" | cut -d' ' -f7
