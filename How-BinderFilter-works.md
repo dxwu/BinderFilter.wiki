@@ -13,6 +13,6 @@ this point in a Binder call, the driver has just validated user buffer data and 
 
 To facilitate user space - kernel space communication, a small module must be placed on the Android device to let programs NOT on the device to talk to the kernel module. In [Picky](https://github.com/dxwu/picky), the Android NDK provides JNI functionality that lets Android applications call C++ middleware that can in turn use C system calls into the kernel layer. With the command line tools in this project, the middleware must be cross-compiled for Android and moved onto a privileged location within the device to be executed.
 
-# The interactive Interface
+# The Interactive Interface
 
 This is written in Python for ease of development, and gives a user an easy way to print various Binder logs, IPC message contents, and to read and set BinderFilter policy. It talks with the Middleware to set BinderFilter policy and reads BinderFilter data directly from the Kernel with `adb`.
