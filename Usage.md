@@ -1,3 +1,36 @@
+First, see the Setup page to cross compile the Linux kernel source, and flash it on your device. Also make sure that the middleware can be cross compiled and copied onto your device.
+
+Once all the pieces are in place, you can run binderfilter.py to see IPC message data, Binder logs, and to read and set BinderFilter policy. Use `--print-permissions` and `--print-applications` to see possible options and get the UID for an application you are interested in with `--get-uid-for [packagename]`. 
+
+# Examples
+
+Get the UID for the play store
+`./binderfilter.py --get-uid-for com.android.vending` 
+
+Get the UID for the facebook messenger app
+`./binderfilter.py --get-uid-for facebook.orca` 
+
+Block all messages that contain the string "install" from the play store
+`./binderfilter.py -s -m "install" -u 10018 -a 1`
+
+Block the Camera permission from the facebook messenger app
+`./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 1`
+
+Block the Camera permission from the facebook app if wifi ssid is equal to "insecure-wifi-hotspot"
+`./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 1 --context 2 --context-type 2 --context-value "insecure-wifi-hotspot"`
+
+Remove a policy rule that blocks the Camera permission from the facebook messenger app
+`./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 2`
+
+Print the current BinderFilter policy
+`./binderfilter.py --print-policy-formatted`
+
+Print Android Kernel IPC buffers
+`./binderfilter.py --print-ipc-buffers-once`
+
+Print integer values for binderfilter command line context
+`./binderfilter.py --print-command-args`
+
 ```
 usage: binderfilter.py [-h] [-s] [-m MESSAGE] [-u UID] [-a ACTION]
                        [--modify-data MODIFYDATA] [--context CONTEXT]
