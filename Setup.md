@@ -4,9 +4,9 @@ The following process has been tested on a Google Nexus 7 (2013- flo).
 
 Reading [this link](https://source.android.com/source/building-kernels.html ) to learn a lot more about the process to cross compile the Linux Kernel for Android.
 
-# Getting the sources 
+# Getting the sources
 
-You need two git repos: kernel source for your device (1), cross-compiling gcc (2)
+You need two git repos: kernel source for your device and a cross-compiling gcc
 
 1. Determine which version you need from [here](https://source.android.com/source/building-kernels.html). Then, clone that kernel. For me it was 'msm': `git clone https://android.googlesource.com/kernel/msm.git`
 
