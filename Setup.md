@@ -7,8 +7,8 @@ Reading [this link](https://source.android.com/source/building-kernels.html ) to
 # Getting the sources 
 
 You need two git repos: kernel source for your device (1), cross-compiling gcc (2)
-1) determine which version you need from above link, git clone https://android.googlesource.com/kernel/msm.git
-2) git clone https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6
+1. Determine which version you need from [here](https://source.android.com/source/building-kernels.html): `git clone https://android.googlesource.com/kernel/msm.git`
+2. `git clone https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6`
 
 OSX has problems with header files, specifically elf.h and its dependencies, 
 I compiled on ubuntu linux in virtualbox. 
