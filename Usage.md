@@ -22,6 +22,9 @@ Block the Camera permission from the facebook app if wifi ssid is equal to "inse
 Remove a policy rule that blocks the Camera permission from the facebook messenger app
 `./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 2`
 
+Modify any string sent to/from the spotify app that contains "spotify" with the string "awesomemusicapp". Note the "binderfilter.arbitrary." that prepends the filter message. Also note that the replacement string will be copied into the IPC buffer in memory for AT MOST the number of bytes of the original string".
+`./binderfilter.py` -s -m "binderfilter.arbitrary.spotify" -u 10082 --modify-data "awesomemusicapp"
+
 Print the current BinderFilter policy
 `./binderfilter.py --print-policy-formatted`
 
