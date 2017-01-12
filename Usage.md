@@ -54,7 +54,8 @@ Print integer values for binderfilter command line context
 `./binderfilter.py --print-command-args`
 
 
-`./binderfilter.py --help`
+
+
 ```
 usage: binderfilter.py [-h] [-s] [-m MESSAGE] [-u UID] [-a ACTION]
                        [--modify-data MODIFYDATA] [--context CONTEXT]
