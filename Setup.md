@@ -104,4 +104,18 @@ Flash to phone
 	fastboot flash boot cur-boot.img
 ```
 
-After the phone reboots, you've (hopefully) got BinderFilter on your device!
+You should see output like this:
+
+```
+reading kernel from /home/dwu/msm/arch/arm/boot/zImage
+Writing Boot Image /home/dwu/cur-boot.img
+< waiting for any device >
+target didn't report max-download-size
+sending 'boot' (16384 KB)...
+OKAY [  3.668s]
+writing 'boot'...
+OKAY [  0.606s]
+finished. total time: 4.274s
+```
+
+After the copy finishes, start up the device. After the device reboots, you've (hopefully) got BinderFilter on your device!
