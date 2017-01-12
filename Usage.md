@@ -8,42 +8,53 @@ Get the UID for the play store
 
 `./binderfilter.py --get-uid-for com.android.vending` 
 
+
 Get the UID for the facebook messenger app
 
 `./binderfilter.py --get-uid-for facebook.orca` 
+
 
 Block all messages that contain the string "install" from the play store
 
 `./binderfilter.py -s -m "install" -u 10018 -a 1`
 
+
 Block the Camera permission from the facebook messenger app
 
 `./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 1`
+
 
 Block the Camera permission from the facebook app if wifi ssid is equal to "insecure-wifi-hotspot"
 
 `./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 1 --context 2 --context-type 2 --context-value "insecure-wifi-hotspot"`
 
+
 Remove a policy rule that blocks the Camera permission from the facebook messenger app
 
 `./binderfilter.py -s -m "android.permission.CAMERA" -u 10084 -a 2`
 
+
 Modify any string sent to/from the spotify app that contains "spotify" with the string "awesomemusicapp". Note the "binderfilter.arbitrary." that prepends the filter message. Also note that the replacement string will be copied into the IPC buffer in memory for AT MOST the number of bytes of the original string".
 
-`./binderfilter.py` -s -m "binderfilter.arbitrary.spotify" -u 10082 --modify-data "awesomemusicapp"
+`./binderfilter.py -s -m "binderfilter.arbitrary.spotify" -u 10082 --modify-data "awesomemusicapp"`
+
 
 Print the current BinderFilter policy
 
 `./binderfilter.py --print-policy-formatted`
 
+
 Print Android Kernel IPC buffers
 
 `./binderfilter.py --print-ipc-buffers-once`
+
 
 Print integer values for binderfilter command line context
 
 `./binderfilter.py --print-command-args`
 
+
+`./binderfilter.py --help`
 ```
 usage: binderfilter.py [-h] [-s] [-m MESSAGE] [-u UID] [-a ACTION]
                        [--modify-data MODIFYDATA] [--context CONTEXT]
