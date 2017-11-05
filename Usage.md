@@ -63,7 +63,9 @@ usage: binderfilter.py [-h] [-s] [-m MESSAGE] [-u UID] [-a ACTION]
                        [--context-value CONTEXTVALUE] [-p] [-f] [-c] [-q] [-b]
                        [-o] [-i] [-d [LEVELONCE [LEVELONCE ...]]]
                        [-e [LEVELFOREVER [LEVELFOREVER ...]]] [-g PACKAGENAME]
-                       [-j] [-k] [-w] [-x] [-y] [-z] [--print-command-args]
+                       [-j] [-k] [-w] [-x] [-y] [-z] [--get-gps-bytes]
+                       [--latitude LATITUDE] [--longitude LONGITUDE]
+                       [--print-command-args]
 
 Android Binder IPC hook and parser.
 
@@ -73,7 +75,10 @@ optional arguments:
                         --uid, --action.
   -m MESSAGE, --message-contains MESSAGE
                         Set BinderFilter policy: Message to filter on. I.e.
-                        "android.permission.CAMERA"
+                        "android.permission.CAMERA". To modify arbitrary
+                        strings, prepend this message with
+                        binderfilter.arbitrary.x where x is the string. See
+                        the github docs for more information
   -u UID, --uid UID     Set BinderFilter policy: Uid to filter on. I.e.
                         "10082". Find corresponding Uid for packagename with
                         --get-uid-for [name]
@@ -132,6 +137,12 @@ optional arguments:
   -z, --enable-binder-filter
                         Enable BinderFilter (This is required for any
                         functionality
+  --get-gps-bytes       Get BinderFilter translations of latitude, longitude
+                        coordinates. Use with --latitude [LAT] --longitude
+                        [LONG]
+  --latitude LATITUDE   Latitude. I.e. 43.704979
+  --longitude LONGITUDE
+                        Longitude. I.e. -72.287458
   --print-command-args  Print command argument values for --context and
                         --print-logs-once.
 ```
