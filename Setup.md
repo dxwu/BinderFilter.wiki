@@ -101,7 +101,7 @@ Add recently built kernel to that image
 Flash to phone
 ```
 	adb reboot bootloader
-	fastboot flash boot cur-boot.img
+	sudo fastboot flash boot cur-boot.img
 ```
 
 You should see output like this:
